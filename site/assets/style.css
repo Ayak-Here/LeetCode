@@ -1,0 +1,101 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #656d76;
+  --border: #d0d7de;
+  --box: #f6f8fa;
+  --accent: #f0a020;
+  --btn-bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #8d96a0;
+    --border: #30363d;
+    --box: #161b22;
+    --btn-bg: #21262d;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+a { color: inherit; }
+header {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; text-decoration: none; }
+main { max-width: 960px; margin: 0 auto; padding: 24px; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.links { margin: 0 0 20px; color: var(--muted); }
+
+/* Index */
+#search {
+  width: 100%;
+  padding: 10px 14px;
+  margin: 12px 0 16px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--box);
+  color: var(--fg);
+}
+#list { list-style: none; padding: 0; margin: 0; }
+#list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border);
+}
+#list a { text-decoration: none; }
+#list a:hover { text-decoration: underline; }
+.num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.langs { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+
+/* Tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); }
+.tab {
+  padding: 8px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.tab.active { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* Solution box + copy button */
+.code-box {
+  position: relative;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--box);
+}
+.code-box pre { margin: 0; padding: 16px; overflow-x: auto; }
+.code-box code.hljs { background: transparent; padding: 0; }
+.code-box code { font: 13.5px/1.55 ui-monospace, 'Cascadia Code', Consolas, monospace; }
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--btn-bg);
+  color: var(--fg);
+  font: 12px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.copy-btn:hover { opacity: 1; border-color: var(--accent); }
+.copy-btn.copied { color: #1a7f37; border-color: #1a7f37; }
